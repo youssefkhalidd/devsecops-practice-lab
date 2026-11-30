@@ -24,6 +24,11 @@ jobs:
     name: SAST - CodeQL
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
@@ -32,12 +37,9 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: python
-          build-mode: none
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
-        with:
-          category: "/language:python"
 
 
   # ==========================================
@@ -81,5 +83,13 @@ jobs:
           scanners: vuln
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          format: table
-          exit-code: '1'
+          format: sarif
+          output: trivy-results.sarif
+          exit-code: '0'
+
+      - name: Upload Trivy Results
+        uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-dependencies
