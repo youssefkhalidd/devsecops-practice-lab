@@ -41,29 +41,29 @@ jobs:
   # ==========================================
   # 2. SECRET DETECTION - GITLEAKS
   # ==========================================
-secrets:
-  name: Secret Detection - Gitleaks
-  runs-on: ubuntu-latest
+  secrets:
+    name: Secret Detection - Gitleaks
+    runs-on: ubuntu-latest
 
-  steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v6
-      with:
-        fetch-depth: 0
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
-    - name: Run Gitleaks Action
-      uses: gitleaks/gitleaks-action@v3
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+      - name: Run Gitleaks Action
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
-    - name: Install Gitleaks
-      uses: jaxxstorm/action-install-gh-release@v1.12.0
-      with:
-        repo: gitleaks/gitleaks
+      - name: Install Gitleaks
+        uses: jaxxstorm/action-install-gh-release@v1.12.0
+        with:
+          repo: gitleaks/gitleaks
 
-    - name: Full Repository Secret Scan
-      run: gitleaks dir --redact --exit-code 1 .
+      - name: Full Repository Secret Scan
+        run: gitleaks dir --redact --exit-code 1 .
 
   # ==========================================
   # 3. DEPENDENCY SCANNING - TRIVY
